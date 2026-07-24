@@ -1,0 +1,132 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import CrumbBar from "../components/CrumbBar.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const founderParas = [
+  "Sam opened The Owlbear's Table in 2016 after years of hosting games in a cramped Fox Point apartment — a folding table, mismatched chairs, and always one more person than there were seats. The problem was never finding people who wanted to play. It was finding the room.",
+  "So Sam found the room. A storefront on Wickenden with good light and enough space for a dozen tables, a shelf of games worth teaching, and a snack bar for the long nights. The idea was simple: a place where you could buy a game, learn it, and actually sit down and play it — with people who'd become your group by the end of the night.",
+  "Eight years on, the mission hasn't changed. Sam still runs a Wednesday D&D table and still believes the best games are the ones you learn from a friend across the table.",
+];
+
+const crew = [
+  {
+    slot: "Photo of Sam",
+    name: "Sam",
+    role: "Owner & Dungeon Master",
+    body: "Opened the doors in 2016 and still runs Wednesday's D&D table.",
+  },
+  {
+    slot: "Photo of Rosa",
+    name: "Rosa",
+    role: "Card Game Buyer",
+    body: "Knows every set, runs the pull list, and always knows what's worth chasing.",
+  },
+  {
+    slot: "Photo of Devon",
+    name: "Devon",
+    role: "Events Lead",
+    body: "Keeps forty nights a month running and knows everyone's name.",
+  },
+  {
+    slot: "Photo of Kit",
+    name: "Kit",
+    role: "Learn-to-Play Guide",
+    body: "The friendliest first table in the shop — teaches anything, judges nothing.",
+  },
+];
+
+const philosophy = [
+  {
+    slot: "A staffer teaching a game to a new player",
+    eyebrow: "How we do it",
+    title: "We'd rather teach than upsell.",
+    body: "Nobody here works on commission, and nobody's going to push a $90 box on you. If a $25 game is the right one for your group, that's the one we'll hand you — and we'll teach you to play it before you pay for it.",
+  },
+  {
+    slot: "The shop as a community hangout, people at tables",
+    eyebrow: "Why we're here",
+    title: "A third place for Providence.",
+    body: "Not home, not work — a place to just be, with something to do and people to do it with. Some folks come to buy, some come to play, and plenty come just to hang out on the couch and watch a game unfold. All of it's welcome.",
+  },
+];
+---
+
+<Layout title="About — The Owlbear's Table · Providence, RI" active="/about/">
+  <CrumbBar
+    here="About"
+    eyebrow="Who we are"
+    heading="A shop built around the table."
+    lede="We started with a card table in a cramped apartment and a rule that nobody games alone. Eight years later, that's still the whole idea."
+  />
+
+  <!-- ===================== TEAM SPOTLIGHT — FOUNDER ===================== -->
+  <section class="section spotlight">
+    <div class="wrap">
+      <div class="spotlight-grid">
+        <div class="spotlight-media">
+          <ImageSlot label="Portrait of Sam, the owner, at the shop" />
+          <span class="badge">Sam · Owner &amp; DM</span>
+        </div>
+        <div class="spotlight-body">
+          <p class="eyebrow">The founder</p>
+          <h2>It started with a table too small for the group.</h2>
+          {founderParas.map((p) => <p>{p}</p>)}
+          <p class="sig">— Sam</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM GRID ===================== -->
+  <section class="section team">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The crew</p>
+        <h2>The people behind the counter.</h2>
+      </div>
+      <div class="team-grid">
+        {
+          crew.map((m) => (
+            <div class="team-card">
+              <ImageSlot label={m.slot} />
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p>{m.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE ALTERNATING — PHILOSOPHY ===================== -->
+  <section class="section feature-alt">
+    <div class="wrap">
+      <div class="fa-rows">
+        {
+          philosophy.map((r, i) => (
+            <div class={i % 2 === 1 ? "fa-row flip" : "fa-row"}>
+              <div class="fa-media">
+                <ImageSlot label={r.slot} />
+              </div>
+              <div class="fa-body">
+                <p class="eyebrow">{r.eyebrow}</p>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Come find your table."
+    body="Whether you've played for years or never rolled a die, there's a seat here with your name on it."
+    ctaLabel="Book a Table"
+    ctaHref="/play-space/"
+  />
+</Layout>

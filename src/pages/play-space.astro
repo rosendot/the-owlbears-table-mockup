@@ -1,0 +1,184 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import CrumbBar from "../components/CrumbBar.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const policies = [
+  "Free to reserve — booking a table never costs a thing.",
+  "Two-hour blocks, easy to extend if the room's open.",
+  "Outside snacks are fine — the snack bar's here if you'd rather not pack them.",
+  "Library games are free to borrow and play while you're at your table.",
+];
+
+const gallery = [
+  { wide: true, cap: "The RPG room — screens up, dice out", label: "RPG room mid-session", short: "The RPG room" },
+  { wide: false, cap: "Tournament tables set for FNM", label: "Tournament tables", short: "Tournament tables" },
+  { wide: false, cap: "The game library wall — 300+ titles to borrow", label: "Game library wall", short: "Library wall" },
+  { wide: false, cap: "The snack bar — coffee, soda, and something to munch", label: "Snack bar", short: "Snack bar" },
+  { wide: false, cap: "Painted-minis display case", label: "Painted minis display", short: "Minis display" },
+  { wide: false, cap: "A birthday party set up in the back room", label: "Birthday party setup", short: "Party setup" },
+  { wide: false, cap: "Card tables ready for Commander night", label: "Card tables", short: "Card tables" },
+  { wide: true, cap: "A full D&D table, six players deep", label: "Full D&D table", short: "Game night in full swing" },
+  { wide: false, cap: "The front counter and staff picks", label: "Front counter", short: "Front counter" },
+  { wide: false, cap: "A cozy two-player corner by the window", label: "Cozy corner table", short: "Corner table" },
+];
+
+const tiers = [
+  {
+    name: "Open Table",
+    tagline: "First-come, walk-in seating whenever we're open.",
+    amount: "Free",
+    per: "",
+    features: [
+      "Any open table, first-come",
+      "Borrow from the library wall",
+      "Outside snacks welcome",
+      "Stay as long as there's room",
+    ],
+    cta: "Just walk in",
+    popular: false,
+  },
+  {
+    name: "Reserved Table",
+    tagline: "Your table, guaranteed, held under your name.",
+    amount: "$10",
+    per: " / block",
+    features: [
+      "Guaranteed two-hour block",
+      "Seats up to six",
+      "Pick your table in advance",
+      "Library games included",
+      "Extend if the room's open",
+    ],
+    cta: "Reserve a table",
+    popular: true,
+  },
+  {
+    name: "Private Room",
+    tagline: "The whole back room, just your crew and a host.",
+    amount: "$60",
+    per: " / booking",
+    features: [
+      "Whole back room to yourselves",
+      "Up to eight players",
+      "A dedicated host to teach & run",
+      "Great for parties & campaigns",
+    ],
+    cta: "Book the room",
+    popular: false,
+  },
+];
+---
+
+<Layout
+  title="Play Space — The Owlbear's Table · Providence, RI"
+  active="/play-space/"
+>
+  <CrumbBar here="Play Space" slim />
+
+  <!-- ===================== HERO SPLIT ===================== -->
+  <section class="hero-split">
+    <div class="hs-body">
+      <p class="eyebrow">The play space</p>
+      <h1>Twelve tables. Yours to book.</h1>
+      <p class="lede">
+        A whole room built for playing — good light, elbow room, and no one
+        rushing you out. Here's how it works:
+      </p>
+      <ul class="policy">
+        {policies.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="/contact/">Reserve a table</a>
+      </div>
+    </div>
+    <div class="hs-media">
+      <ImageSlot label="Wide photo of the play room, tables full of games" />
+    </div>
+  </section>
+
+  <!-- ===================== LIGHTBOX GALLERY ===================== -->
+  <section class="section gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Look around</p>
+        <h2>The room, tap to tap through.</h2>
+        <p>
+          From the RPG room to the minis display — this is where you'll be
+          spending your Fridays.
+        </p>
+      </div>
+      <div class="gal-grid">
+        {
+          gallery.map((g) => (
+            <button
+              class={g.wide ? "gal-item wide" : "gal-item"}
+              data-cap={g.cap}
+            >
+              <ImageSlot label={g.label} />
+              <span class="gal-cap">{g.short}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING TIERS ===================== -->
+  <section class="section pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Booking options</p>
+        <h2>Grab a seat, or the whole room.</h2>
+        <p>
+          Most tables are free. Reserve when you want a guaranteed spot, or take
+          the back room for the big nights.
+        </p>
+      </div>
+      <div class="tier-grid">
+        {
+          tiers.map((t) => (
+            <div class={t.popular ? "tier popular" : "tier"}>
+              {t.popular && <span class="badge">Most Popular</span>}
+              <h3>{t.name}</h3>
+              <p class="tagline">{t.tagline}</p>
+              <div class="amount">
+                {t.amount}
+                {t.per && <span class="per">{t.per}</span>}
+              </div>
+              <ul>
+                {t.features.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+              <a class="btn" href="/contact/">
+                {t.cta}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Book your table for game night."
+    body="Pick a night, lock in your table, and bring the crew. We'll have the room ready."
+    ctaLabel="Reserve now"
+    ctaHref="/contact/"
+  />
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-btn lb-close" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+    <button class="lb-btn lb-next" aria-label="Next">›</button>
+    <div class="lb-frame">
+      <div class="img-slot">
+        <span class="slot-label"></span>
+      </div>
+    </div>
+    <div class="lb-cap"></div>
+  </div>
+</Layout>

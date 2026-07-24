@@ -1,0 +1,196 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { testimonials } from "../data/site";
+
+const pillars = [
+  {
+    num: "I",
+    title: "A curated shelf, not a warehouse",
+    body: "Every game on the wall is one a staffer actually plays and can teach you. No endless aisles, no guessing.",
+  },
+  {
+    num: "II",
+    title: "Tables you can actually sit at",
+    body: "Twelve real tables, free to book, snacks welcome. Come for an hour or stay till we close.",
+  },
+  {
+    num: "III",
+    title: "A crew to play with",
+    body: "Weekly D&D, TCG nights, and learn-to-play for newcomers. Walk in a stranger, leave with a group.",
+  },
+];
+
+const categories = [
+  {
+    slot: "Board games on a shelf",
+    kicker: "Board Games",
+    title: "Strategy, party & family",
+    body: "Heavy euros, quick fillers, and the crowd-pleasers everyone knows by name.",
+  },
+  {
+    slot: "RPG rulebooks and dice",
+    kicker: "Roleplaying Games",
+    title: "D&D 5e, Pathfinder & indie",
+    body: "Rulebooks, adventures, and the small-press systems worth the shelf space.",
+  },
+  {
+    slot: "Trading card packs and singles",
+    kicker: "Trading Cards",
+    title: "Magic, Pokémon & Lorcana",
+    body: "Sealed product, singles, and a pull list so you never miss a release.",
+  },
+  {
+    slot: "Dice sets and accessories",
+    kicker: "Dice & Accessories",
+    title: "Dice, sleeves & deck boxes",
+    body: "Metal sets, playmats, sleeves, and everything that keeps a collection tidy.",
+  },
+];
+
+const stats = [
+  { num: "12", label: "Game tables" },
+  { num: "300+", label: "Titles on the shelf" },
+  { num: "40", label: "Events a month" },
+  { num: "8", label: "Years on Wickenden" },
+];
+---
+
+<Layout
+  title="The Owlbear's Table — Board Games, D&amp;D &amp; TCGs · Providence, RI"
+  active="/"
+>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero-home">
+    <div class="hh-body">
+      <p class="eyebrow">Providence, RI · Since 2016</p>
+      <h1>Your table is waiting.</h1>
+      <p class="subhead">
+        A game shop and play space where you can pick up your next board game,
+        roll for initiative on Friday nights, and never game alone.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/play-space/">Book a Table</a>
+        <a class="btn ghost on-dark" href="/events/">See what's on this week</a>
+      </div>
+    </div>
+    <div class="hh-media">
+      <ImageSlot label="Warm photo: a full gaming table mid-session, dice and minis out" />
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE GRID ===================== -->
+  <section class="section features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What makes it ours</p>
+        <h2>A shop you can sit down in.</h2>
+      </div>
+      <div class="feature-grid">
+        {
+          pillars.map((p) => (
+            <div class="pillar">
+              <div class="num">{p.num}</div>
+              <div class="rule" />
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENU CARDS — WHAT WE CARRY ===================== -->
+  <section class="section menu-cards">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What we carry</p>
+        <h2>Four shelves, everything to play.</h2>
+        <p>
+          From a Friday-night box game to your first character sheet — here's
+          what's on the wall.
+        </p>
+      </div>
+      <div class="mc-grid">
+        {
+          categories.map((c) => (
+            <a class="mc-card" href="/shop/">
+              <ImageSlot label={c.slot} />
+              <div class="mc-scrim" />
+              <div class="mc-inner">
+                <p class="mc-kicker">{c.kicker}</p>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <span class="mc-go">Browse the shelf →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="section stats">
+    <div class="wrap">
+      <div class="stat-grid">
+        {
+          stats.map((s) => (
+            <div class="stat">
+              <div class="num">{s.num}</div>
+              <div class="lbl">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIAL SLIDER ===================== -->
+  <section class="section t-slider-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From the regulars</p>
+        <h2>People come back.</h2>
+      </div>
+      <div class="t-slider" data-slider>
+        <div class="t-stage">
+          {
+            testimonials.map((t, i) => (
+              <div class={i === 0 ? "t-slide active" : "t-slide"}>
+                <div class="stars">★★★★★</div>
+                <blockquote>"{t.quote}"</blockquote>
+                <div class="who">
+                  <div class="avatar">{t.initial}</div>
+                  <div class="meta">
+                    <b>{t.name}</b>
+                    <span>{t.location}</span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div class="t-dots">
+          {
+            testimonials.map((_, i) => (
+              <button
+                class={i === 0 ? "t-dot active" : "t-dot"}
+                aria-label={`Testimonial ${i + 1}`}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="New to tabletop? We'll teach you."
+    body="No experience, no dice, no group — no problem. Our learn-to-play sessions get you playing in an afternoon."
+    ctaLabel="Book a learn-to-play"
+    ctaHref="/events/"
+  />
+</Layout>

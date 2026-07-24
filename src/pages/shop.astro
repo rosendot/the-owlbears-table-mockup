@@ -1,0 +1,169 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import CrumbBar from "../components/CrumbBar.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const filters = [
+  { key: "all", label: "All" },
+  { key: "board", label: "Board Games" },
+  { key: "rpg", label: "RPGs" },
+  { key: "tcg", label: "Trading Cards" },
+  { key: "dice", label: "Dice & Accessories" },
+];
+
+const products = [
+  {
+    cat: "board",
+    slot: "Catan box",
+    name: "Catan",
+    price: "$55",
+    body: "The gateway classic — trade, build, and settle. Still the one we teach most.",
+    tag: "Board Games",
+  },
+  {
+    cat: "board",
+    slot: "Wingspan box",
+    name: "Wingspan",
+    price: "$65",
+    body: "Build a bird sanctuary in this gorgeous engine-builder. A shop favorite.",
+    tag: "Board Games",
+  },
+  {
+    cat: "board",
+    slot: "Ticket to Ride box",
+    name: "Ticket to Ride",
+    price: "$50",
+    body: "Claim rail routes across the map. Easy to learn, great with a crowd.",
+    tag: "Board Games",
+  },
+  {
+    cat: "rpg",
+    slot: "D&D Player's Handbook 2024",
+    name: "D&D Player's Handbook (2024)",
+    price: "$50",
+    body: "The updated core rulebook — everything a new adventurer needs to start.",
+    tag: "RPGs",
+  },
+  {
+    cat: "rpg",
+    slot: "Pathfinder Beginner Box",
+    name: "Pathfinder Beginner Box",
+    price: "$40",
+    body: "A complete first adventure in a box — dice, maps, pregens, and rules.",
+    tag: "RPGs",
+  },
+  {
+    cat: "tcg",
+    slot: "MTG Play Booster Box",
+    name: "MTG Play Booster Box",
+    price: "$145",
+    body: "A full box of the latest Magic set — draft with friends or crack for singles.",
+    tag: "Trading Cards",
+  },
+  {
+    cat: "tcg",
+    slot: "Pokémon Elite Trainer Box",
+    name: "Pokémon Elite Trainer Box",
+    price: "$50",
+    body: "Packs, sleeves, dice, and counters — the best way into the latest set.",
+    tag: "Trading Cards",
+  },
+  {
+    cat: "dice",
+    slot: "Metal dice set in a tin",
+    name: "Metal Dice Set",
+    price: "$35",
+    body: "A hefty seven-die set in a display tin. Rolls with a satisfying clack.",
+    tag: "Dice & Accessories",
+  },
+];
+
+const rows = [
+  {
+    slot: "A staffer demoing a game at the counter",
+    eyebrow: "Ask us anything",
+    title: "Not sure what to get? Ask us.",
+    body: "Tell us who's playing and how much time you've got — we'll pull three games off the shelf and tell you the honest truth about each. No upsell, no wrong answers.",
+  },
+  {
+    slot: "The trading card counter with singles binders",
+    eyebrow: "For the collectors",
+    title: "Pull List & pre-orders",
+    body: "Reserve singles, lock in a booster box, or start a pull list so the cards you want are waiting behind the counter. Set it once — we'll hold your releases every week.",
+  },
+];
+---
+
+<Layout title="Shop — The Owlbear's Table · Providence, RI" active="/shop/">
+  <CrumbBar
+    here="Shop"
+    eyebrow="The shelf"
+    heading="Games our staff actually play."
+    lede="A tight, staff-picked selection — not an endless catalog. If it's on the wall, someone here can teach it to you. Come play it before you buy it."
+  />
+
+  <!-- ===================== MENU GRID + FILTER ===================== -->
+  <section class="section shop">
+    <div class="wrap">
+      <div class="menu-tabs" data-menu-tabs>
+        {
+          filters.map((f, i) => (
+            <button
+              class={i === 0 ? "menu-tab active" : "menu-tab"}
+              data-filter={f.key}
+            >
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+      <div class="menu-grid">
+        {
+          products.map((p) => (
+            <article class="m-card" data-cat={p.cat}>
+              <ImageSlot label={p.slot} />
+              <div class="m-body">
+                <div class="m-head">
+                  <h3>{p.name}</h3>
+                  <span class="m-price">{p.price}</span>
+                </div>
+                <p>{p.body}</p>
+                <span class="m-tag">{p.tag}</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE ALTERNATING ===================== -->
+  <section class="section feature-alt">
+    <div class="wrap">
+      <div class="fa-rows">
+        {
+          rows.map((r, i) => (
+            <div class={i % 2 === 1 ? "fa-row flip" : "fa-row"}>
+              <div class="fa-media">
+                <ImageSlot label={r.slot} />
+              </div>
+              <div class="fa-body">
+                <p class="eyebrow">{r.eyebrow}</p>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="Can't decide? Come play it first."
+    body="Grab a table, borrow a copy from the library wall, and try before you buy. That's the whole idea."
+    ctaLabel="Book a Table"
+    ctaHref="/play-space/"
+  />
+</Layout>

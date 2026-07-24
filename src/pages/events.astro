@@ -1,0 +1,245 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CrumbBar from "../components/CrumbBar.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+const lineup = [
+  {
+    icon: "d20",
+    price: "Free",
+    free: true,
+    when: "Wed · 6pm",
+    title: "Adventurers League D&D",
+    body: "Drop-in D&D 5e with a rotating cast of DMs. Bring a character or roll one up at the table — one-shots welcome.",
+  },
+  {
+    icon: "✦",
+    price: "$5",
+    free: false,
+    when: "Fri · 6pm",
+    title: "Friday Night Magic",
+    body: "The best FNM in the state. Draft or Standard, casual-friendly, small prizes. Decks to borrow if you're just trying it.",
+  },
+  {
+    icon: "◓",
+    price: "Free",
+    free: true,
+    when: "Sat · 1pm",
+    title: "Pokémon League",
+    body: "All ages, all levels. Trade, battle, and collect league promos. A great first event for younger players and families.",
+  },
+  {
+    icon: "▦",
+    price: "Free",
+    free: true,
+    when: "Sun · 5pm",
+    title: "Board Game Night",
+    body: "Open tables, the whole library, and a host to teach whatever's on the shelf. Come solo — we'll find you a group.",
+  },
+  {
+    icon: "♛",
+    price: "$5",
+    free: false,
+    when: "Thu · 6pm",
+    title: "Commander Night",
+    body: "Four-player Magic Commander, pods for every power level. New to the format? We'll seat you with a friendly table.",
+  },
+  {
+    icon: "✎",
+    price: "Free",
+    free: true,
+    when: "Sat · 12pm",
+    title: "Learn-to-Play",
+    body: "Never played? Start here. A staff guide walks you through a game start to finish — board game, TCG, or your first D&D session.",
+  },
+];
+
+const steps = [
+  {
+    badge: "1",
+    title: "Pick a night",
+    body: "Find something on the line-up that sounds like your kind of fun.",
+  },
+  {
+    badge: "2",
+    title: "Grab a seat",
+    body: "Reserve online in a tap, or just walk in — there's usually room.",
+  },
+  {
+    badge: "3",
+    title: "We teach you",
+    body: "New to it? A staffer or host walks you through the rules, no judgment.",
+  },
+  {
+    badge: "4",
+    title: "Play & come back",
+    body: "Play, win, lose, laugh — then pencil in next week on your way out.",
+  },
+];
+
+const faqTabs = [
+  {
+    key: "newcomers",
+    label: "Newcomers",
+    items: [
+      {
+        q: "I've never played — can I still come?",
+        a: "Absolutely — that's who most of our events are for. Learn-to-Play on Saturdays is built for total beginners, and every table has someone happy to teach. Come as you are.",
+      },
+      {
+        q: "Do I need my own dice or deck?",
+        a: "Nope. We keep loaner dice, borrowable decks, and library games on hand so you can try anything before you buy it. Bring your own if you've got them, but it's never required.",
+      },
+      {
+        q: "Can I come alone?",
+        a: "Most people do the first time. Tell a staffer you're flying solo and we'll seat you with a friendly group — that's kind of our whole thing.",
+      },
+    ],
+  },
+  {
+    key: "rpgs",
+    label: "RPGs",
+    items: [
+      {
+        q: "How do D&D tables work?",
+        a: "Adventurers League on Wednesdays runs drop-in one-shots — no long-term commitment needed. Bring a character or make one at the table. Want a regular campaign? Ask us and we'll help you find or start a group.",
+      },
+      {
+        q: "Can I run my own group here?",
+        a: "Please do. Booking a table is free, and DMs can borrow maps, minis, and screens from the library wall while they play. Let us know your night and we'll hold you a spot.",
+      },
+      {
+        q: "What if I only know Pathfinder or an indie system?",
+        a: "Bring it. We host tables for Pathfinder and plenty of small-press games too — if you've got players and a system, you've got a table.",
+      },
+    ],
+  },
+  {
+    key: "tournaments",
+    label: "Tournaments",
+    items: [
+      {
+        q: "Are tournaments beginner-friendly?",
+        a: "Our weeklies are casual-first — FNM and Commander Night welcome new players, and we'll pair you with folks at your level. Competitive events are clearly labeled so you always know what you're walking into.",
+      },
+      {
+        q: "What are the prize payouts?",
+        a: "Weeklies pay out in store credit and promo cards — enough to keep it fun, never so much it gets cutthroat. Bigger seasonal tournaments post their full prize structure ahead of time.",
+      },
+      {
+        q: "Do I need to register early?",
+        a: "For weeklies, walk-ins are fine but a reserved seat guarantees a spot. Larger tournaments cap seats and do sell out — grab yours online when they're announced.",
+      },
+    ],
+  },
+];
+---
+
+<Layout title="Events — The Owlbear's Table · Providence, RI" active="/events/">
+  <CrumbBar
+    here="Events"
+    eyebrow="Every week at the table"
+    heading="There's something on almost every night."
+    lede="Six standing events a week, plus tournaments and learn-to-play. Grab a seat online or just walk in — we'll teach you if it's new."
+  />
+
+  <!-- ===================== SERVICE CARDS — LINE-UP ===================== -->
+  <section class="section service-cards">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The weekly line-up</p>
+        <h2>Pick a night.</h2>
+      </div>
+      <div class="sc-grid">
+        {
+          lineup.map((e) => (
+            <article class="sc-card">
+              <div class="sc-top">
+                <span class="sc-ico">{e.icon}</span>
+                <span class={e.free ? "sc-price free" : "sc-price"}>{e.price}</span>
+              </div>
+              <p class="sc-when">{e.when}</p>
+              <h3>{e.title}</h3>
+              <p>{e.body}</p>
+              <a class="sc-link" href="/play-space/">
+                Save my seat →
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS STEPS ===================== -->
+  <section class="section process">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">How events work</p>
+        <h2>Easier than you'd think.</h2>
+      </div>
+      <div class="steps">
+        {
+          steps.map((s) => (
+            <div class="step">
+              <div class="badge">{s.badge}</div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ TABBED ===================== -->
+  <section class="section faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Good to know</p>
+        <h2>Questions before you come?</h2>
+      </div>
+      <div class="faq-tabs" data-faq-tabs>
+        {
+          faqTabs.map((t, i) => (
+            <button
+              class={i === 0 ? "faq-tab active" : "faq-tab"}
+              data-tab={t.key}
+            >
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        faqTabs.map((t, i) => (
+          <div
+            class={i === 0 ? "faq-panel active" : "faq-panel"}
+            data-panel={t.key}
+          >
+            <div class="faq-list">
+              {t.items.map((item, j) => (
+                <details class="faq-item" open={j === 0}>
+                  <summary>
+                    {item.q}
+                    <span class="mk" />
+                  </summary>
+                  <div class="ans">
+                    <p>{item.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBanner
+    heading="See you at the table this week."
+    body="Reserve a seat for any night on the line-up — or just show up. There's always room for one more."
+    ctaLabel="Book a Table"
+    ctaHref="/play-space/"
+  />
+</Layout>

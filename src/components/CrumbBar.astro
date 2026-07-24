@@ -1,0 +1,26 @@
+---
+/** Dark inner-page header band with a breadcrumb trail.
+ *  Pass only `here` for the slim variant (Play Space). */
+interface Props {
+  here: string;
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  /** Slim variant: crumbs only, no heading block. */
+  slim?: boolean;
+}
+const { here, eyebrow, heading, lede, slim = false } = Astro.props;
+---
+
+<section class={slim ? "crumb-bar slim" : "crumb-bar"}>
+  <div class="wrap">
+    <div class="crumbs">
+      <a href="/">Home</a>
+      <span class="sep">/</span>
+      <span class="here">{here}</span>
+    </div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    {heading && <h1>{heading}</h1>}
+    {lede && <p class="lede">{lede}</p>}
+  </div>
+</section>

@@ -1,0 +1,180 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CrumbBar from "../components/CrumbBar.astro";
+
+const hours = [
+  { day: "Monday", time: "Closed", closed: true, today: false },
+  { day: "Tuesday", time: "12:00 – 10:00 pm", closed: false, today: false },
+  { day: "Wednesday", time: "12:00 – 10:00 pm", closed: false, today: true },
+  { day: "Thursday", time: "12:00 – 10:00 pm", closed: false, today: false },
+  { day: "Friday", time: "12:00 – 10:00 pm", closed: false, today: false },
+  { day: "Saturday", time: "12:00 – 10:00 pm", closed: false, today: false },
+  { day: "Sunday", time: "12:00 – 10:00 pm", closed: false, today: false },
+];
+---
+
+<Layout title="Contact — The Owlbear's Table · Providence, RI" active="/contact/">
+  <CrumbBar
+    here="Contact"
+    eyebrow="Say hello"
+    heading="Got a question? A game night in mind?"
+    lede="Drop us a line, call the shop, or just come by. We're on Wickenden, Tuesday through Sunday."
+  />
+
+  <!-- ===================== CONTACT SPLIT ===================== -->
+  <section class="section contact-split">
+    <div class="wrap">
+      <div class="cs-grid">
+        <form class="res-form" data-visual>
+          <h3>Send us a message</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Name <span class="req">*</span></label>
+              <input type="text" id="f-name" name="name" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req">*</span></label>
+              <input
+                type="email"
+                id="f-email"
+                name="email"
+                placeholder="you@email.com"
+              />
+            </div>
+            <div class="field full">
+              <label for="f-topic">What are you after?</label>
+              <select id="f-topic" name="topic">
+                <option>Shop question</option>
+                <option>Event or table booking</option>
+                <option>Private room / party</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-message">Message</label>
+              <textarea
+                id="f-message"
+                name="message"
+                placeholder="Tell us what you're planning — how many players, which games, what night works…"
+              ></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn">Send message</button>
+          <p class="fineprint">
+            We usually reply within a day — often the same afternoon.
+          </p>
+        </form>
+
+        <div class="cs-info">
+          <h3>Find us</h3>
+          <div class="contact-row">
+            <div class="k">Address</div>
+            <div class="v">128 Wickenden St<br />Providence, RI 02903</div>
+          </div>
+          <div class="contact-row">
+            <div class="k">Phone</div>
+            <div class="v"><a href="tel:+14015550178">401-555-0178</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="k">Email</div>
+            <div class="v">
+              <a href="mailto:hey@owlbearstable.com">hey@owlbearstable.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="k">Hours</div>
+            <div class="v">Tuesday – Sunday, 12–10pm<br />Closed Mondays</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MAP ===================== -->
+  <section class="section mapembed">
+    <div class="wrap">
+      <div class="mapembed-grid">
+        <div class="map-box" aria-label="Map of the shop location">
+          <div class="road" style="top:38%;left:0;right:0;height:14px;"></div>
+          <div class="road" style="top:0;bottom:0;left:58%;width:12px;"></div>
+          <div class="road" style="top:70%;left:0;right:0;height:8px;"></div>
+          <div class="river" style="top:0;bottom:0;left:16%;width:26px;transform:skewX(-8deg);"></div>
+          <div class="pin"></div>
+          <div class="maplbl">128 Wickenden St · Fox Point, Providence</div>
+        </div>
+        <div class="contact-card">
+          <h3>On Wickenden Street</h3>
+          <div class="contact-row">
+            <div class="k">Parking</div>
+            <div class="v">
+              Metered street parking on Wickenden; free lot around the corner on
+              Brook St.
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="k">Transit</div>
+            <div class="v">
+              A short walk from the East Side; RIPTA routes stop two blocks up on
+              South Main.
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="k">Getting in</div>
+            <div class="v">
+              Street-level entrance, step-free. The play space is straight past
+              the shop counter.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOURS CARD ===================== -->
+  <section class="section hours-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">When we're open</p>
+        <h2>Come by any day but Monday.</h2>
+      </div>
+      <div class="hours-card">
+        <div class="hours-status">
+          <span class="dot"></span>
+          <b>Open now</b>
+          <span>Closes 10pm</span>
+        </div>
+        <div class="hours-rows">
+          {
+            hours.map((h) => (
+              <div
+                class={[
+                  "hours-row",
+                  h.today ? "today" : "",
+                  h.closed ? "closed-day" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <span class="day">{h.day}</span>
+                <span class="time">{h.time}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER CTA ===================== -->
+  <section class="footer-cta">
+    <div class="wrap">
+      <p class="eyebrow">Let's play</p>
+      <h2>Got a game night in mind? Let's set it up.</h2>
+      <p>
+        Reserve a table, book the back room, or just tell us what you're
+        planning — we'll take it from there.
+      </p>
+      <a class="btn" href="/play-space/">Book a Table</a>
+    </div>
+  </section>
+</Layout>
