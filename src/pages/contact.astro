@@ -2,6 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import CrumbBar from "../components/CrumbBar.astro";
 
+// Keyless Maps embed — no API key or billing account needed.
+const ADDRESS = "128 Wickenden St, Providence, RI 02903";
+const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`;
+
 const hours = [
   { day: "Monday", time: "Closed", closed: true, today: false },
   { day: "Tuesday", time: "12:00 – 10:00 pm", closed: false, today: false },
@@ -94,12 +98,12 @@ const hours = [
   <section class="section mapembed">
     <div class="wrap">
       <div class="mapembed-grid">
-        <div class="map-box" aria-label="Map of the shop location">
-          <div class="road" style="top:38%;left:0;right:0;height:14px;"></div>
-          <div class="road" style="top:0;bottom:0;left:58%;width:12px;"></div>
-          <div class="road" style="top:70%;left:0;right:0;height:8px;"></div>
-          <div class="river" style="top:0;bottom:0;left:16%;width:26px;transform:skewX(-8deg);"></div>
-          <div class="pin"></div>
+        <div class="map-box">
+          <iframe
+            title="Map of The Owlbear's Table, 128 Wickenden St, Providence, RI 02903"
+            src={MAP_SRC}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="maplbl">128 Wickenden St · Fox Point, Providence</div>
         </div>
         <div class="contact-card">
