@@ -15,56 +15,70 @@ const filters = [
 const products = [
   {
     cat: "board",
-    slot: "Catan box",
-    name: "Catan",
+    slot: "Board game box on a shelf",
+    src: "/photos/prod-harbor-holdfast.webp",
+    alt: "A coastal trading board game box standing upright beside wooden pieces and a small deck of cards",
+    name: "Harbor & Holdfast",
     price: "$55",
     body: "The gateway classic — trade, build, and settle. Still the one we teach most.",
     tag: "Board Games",
   },
   {
     cat: "board",
-    slot: "Wingspan box",
-    name: "Wingspan",
+    slot: "Illustrated board game box",
+    src: "/photos/prod-fledgling.webp",
+    alt: "A board game box with illustrated birds and foliage on the lid, wooden tokens fanned beside it",
+    name: "Fledgling",
     price: "$65",
     body: "Build a bird sanctuary in this gorgeous engine-builder. A shop favorite.",
     tag: "Board Games",
   },
   {
     cat: "board",
-    slot: "Ticket to Ride box",
-    name: "Ticket to Ride",
+    slot: "Family board game box",
+    src: "/photos/prod-crossline.webp",
+    alt: "A flat board game box showing a stylised railway map, coloured wooden train pieces scattered nearby",
+    name: "Crossline",
     price: "$50",
     body: "Claim rail routes across the map. Easy to learn, great with a crowd.",
     tag: "Board Games",
   },
   {
     cat: "rpg",
-    slot: "D&D Player's Handbook 2024",
-    name: "D&D Player's Handbook (2024)",
+    slot: "RPG hardcover rulebook",
+    src: "/photos/prod-handbook.webp",
+    alt: "A burgundy hardcover rulebook with a gold embossed emblem, dice resting beside it",
+    name: "Player's Handbook",
     price: "$50",
     body: "The updated core rulebook — everything a new adventurer needs to start.",
     tag: "RPGs",
   },
   {
     cat: "rpg",
-    slot: "Pathfinder Beginner Box",
-    name: "Pathfinder Beginner Box",
+    slot: "RPG starter box set",
+    src: "/photos/prod-beginner-box.webp",
+    alt: "An open roleplaying starter box with a folded map, booklet, dice and character sheets",
+    name: "Beginner Box Set",
     price: "$40",
     body: "A complete first adventure in a box — dice, maps, pregens, and rules.",
     tag: "RPGs",
   },
   {
     cat: "tcg",
-    slot: "MTG Play Booster Box",
-    name: "MTG Play Booster Box",
+    slot: "Trading card booster box",
+    src: "/photos/prod-booster-box.webp",
+    alt: "A sealed teal booster display box with three foil packs leaning against it",
+    name: "Booster Box",
     price: "$145",
-    body: "A full box of the latest Magic set — draft with friends or crack for singles.",
+    body: "A full box of the latest set — draft with friends or crack for singles.",
     tag: "Trading Cards",
   },
   {
     cat: "tcg",
-    slot: "Pokémon Elite Trainer Box",
-    name: "Pokémon Elite Trainer Box",
+    slot: "Trading card starter kit",
+    src: "/photos/prod-trainer-kit.webp",
+    alt: "A tall card storage box beside sleeves, dice, a counter and face-down cards",
+    name: "Elite Trainer Kit",
     price: "$50",
     body: "Packs, sleeves, dice, and counters — the best way into the latest set.",
     tag: "Trading Cards",
@@ -72,6 +86,8 @@ const products = [
   {
     cat: "dice",
     slot: "Metal dice set in a tin",
+    src: "/photos/prod-metal-dice.webp",
+    alt: "A seven-piece brass polyhedral dice set seated in dark foam inside an open hinged tin",
     name: "Metal Dice Set",
     price: "$35",
     body: "A hefty seven-die set in a display tin. Rolls with a satisfying clack.",
@@ -122,7 +138,7 @@ const rows = [
         {
           products.map((p) => (
             <article class="m-card" data-cat={p.cat}>
-              <ImageSlot label={p.slot} />
+              <ImageSlot label={p.slot} src={p.src} alt={p.alt} />
               <div class="m-body">
                 <div class="m-head">
                   <h3>{p.name}</h3>

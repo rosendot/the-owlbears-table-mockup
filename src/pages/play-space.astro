@@ -12,16 +12,16 @@ const policies = [
 ];
 
 const gallery = [
-  { wide: true, cap: "The RPG room — screens up, dice out", label: "RPG room mid-session", short: "The RPG room" },
-  { wide: false, cap: "Tournament tables set for FNM", label: "Tournament tables", short: "Tournament tables" },
-  { wide: false, cap: "The game library wall — 300+ titles to borrow", label: "Game library wall", short: "Library wall" },
-  { wide: false, cap: "The snack bar — coffee, soda, and something to munch", label: "Snack bar", short: "Snack bar" },
-  { wide: false, cap: "Painted-minis display case", label: "Painted minis display", short: "Minis display" },
-  { wide: false, cap: "A birthday party set up in the back room", label: "Birthday party setup", short: "Party setup" },
-  { wide: false, cap: "Card tables ready for Commander night", label: "Card tables", short: "Card tables" },
-  { wide: true, cap: "A full D&D table, six players deep", label: "Full D&D table", short: "Game night in full swing" },
-  { wide: false, cap: "The front counter and staff picks", label: "Front counter", short: "Front counter" },
-  { wide: false, cap: "A cozy two-player corner by the window", label: "Cozy corner table", short: "Corner table" },
+  { wide: true, cap: "The RPG room — screens up, dice out", label: "RPG room mid-session", src: "/photos/ps-rpg-room.webp", alt: "Four players around a table mid-game, cards and tokens spread out", short: "The RPG room" },
+  { wide: false, cap: "Tournament tables set for FNM", label: "Tournament tables", src: "/photos/ps-tournament.webp", alt: "Long wooden tables and chairs set up in a bright open game room", short: "Tournament tables" },
+  { wide: false, cap: "The game library wall — 300+ titles to borrow", label: "Game library wall", src: "/photos/ps-library.webp", alt: "A table of card games in progress with drinks alongside", short: "Library wall" },
+  { wide: false, cap: "The snack bar — coffee, soda, and something to munch", label: "Snack bar", src: "/photos/ps-snack-bar.webp", alt: "Friends around a small table with coffee and a game between them", short: "Snack bar" },
+  { wide: false, cap: "Painted-minis display case", label: "Painted minis display", src: "/photos/ps-minis.webp", alt: "A chess set laid out on a wooden shelf display", short: "Minis display" },
+  { wide: false, cap: "A birthday party set up in the back room", label: "Birthday party setup", src: "/photos/ps-party.webp", alt: "A group laughing around a table mid-game", short: "Party setup" },
+  { wide: false, cap: "Card tables ready for Commander night", label: "Card tables", src: "/photos/ps-card-tables.webp", alt: "Chess tables set up and waiting for players", short: "Card tables" },
+  { wide: true, cap: "A full D&D table, six players deep", label: "Full D&D table", src: "/photos/ps-dnd-table.webp", alt: "A full table of players deep in a game session", short: "Game night in full swing" },
+  { wide: false, cap: "The front counter and staff picks", label: "Front counter", src: "/photos/ps-counter.webp", alt: "Dice and game pieces on a board, close up", short: "Front counter" },
+  { wide: false, cap: "A cozy two-player corner by the window", label: "Cozy corner table", src: "/photos/ps-corner.webp", alt: "An overhead view of hands playing a tile game with drinks on the table", short: "Corner table" },
 ];
 
 const tiers = [
@@ -94,7 +94,10 @@ const tiers = [
       </div>
     </div>
     <div class="hs-media">
-      <ImageSlot label="Wide photo of the play room, tables full of games" />
+      <ImageSlot
+        src="/photos/ps-hero.webp"
+        alt="The play room — warm brick walls, wooden tables and chairs ready for a night of games"
+      />
     </div>
   </section>
 
@@ -116,7 +119,7 @@ const tiers = [
               class={g.wide ? "gal-item wide" : "gal-item"}
               data-cap={g.cap}
             >
-              <ImageSlot label={g.label} />
+              <ImageSlot label={g.label} src={g.src} alt={g.alt} />
               <span class="gal-cap">{g.short}</span>
             </button>
           ))

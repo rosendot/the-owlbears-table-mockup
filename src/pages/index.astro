@@ -25,24 +25,32 @@ const pillars = [
 const categories = [
   {
     slot: "Board games on a shelf",
+    src: "/photos/cat-board.webp",
+    alt: "Board game components mid-play — meeples and dice on a printed board",
     kicker: "Board Games",
     title: "Strategy, party & family",
     body: "Heavy euros, quick fillers, and the crowd-pleasers everyone knows by name.",
   },
   {
     slot: "RPG rulebooks and dice",
+    src: "/photos/cat-rpg.webp",
+    alt: "Polyhedral roleplaying dice scattered across an illustrated map",
     kicker: "Roleplaying Games",
     title: "D&D 5e, Pathfinder & indie",
     body: "Rulebooks, adventures, and the small-press systems worth the shelf space.",
   },
   {
     slot: "Trading card packs and singles",
+    src: "/photos/cat-cards.webp",
+    alt: "A fanned spread of trading cards on a dark surface",
     kicker: "Trading Cards",
     title: "Magic, Pokémon & Lorcana",
     body: "Sealed product, singles, and a pull list so you never miss a release.",
   },
   {
     slot: "Dice sets and accessories",
+    src: "/photos/cat-dice.webp",
+    alt: "A set of translucent purple dice catching the light on a wooden table",
     kicker: "Dice & Accessories",
     title: "Dice, sleeves & deck boxes",
     body: "Metal sets, playmats, sleeves, and everything that keeps a collection tidy.",
@@ -117,7 +125,7 @@ const stats = [
         {
           categories.map((c) => (
             <a class="mc-card" href="/shop/">
-              <ImageSlot label={c.slot} />
+              <ImageSlot label={c.slot} src={c.src} alt={c.alt} />
               <div class="mc-scrim" />
               <div class="mc-inner">
                 <p class="mc-kicker">{c.kicker}</p>

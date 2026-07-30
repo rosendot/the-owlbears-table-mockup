@@ -13,24 +13,32 @@ const founderParas = [
 const crew = [
   {
     slot: "Photo of Sam",
+    src: "/photos/team-sam.webp",
+    alt: "Sam, the owner, smiling against a warm neutral background",
     name: "Sam",
     role: "Owner & Dungeon Master",
     body: "Opened the doors in 2016 and still runs Wednesday's D&D table.",
   },
   {
     slot: "Photo of Rosa",
+    src: "/photos/team-rosa.webp",
+    alt: "Rosa, the card game buyer, smiling against a plain grey background",
     name: "Rosa",
     role: "Card Game Buyer",
     body: "Knows every set, runs the pull list, and always knows what's worth chasing.",
   },
   {
     slot: "Photo of Devon",
+    src: "/photos/team-devon.webp",
+    alt: "Devon, the events lead, in a cream hoodie against a warm background",
     name: "Devon",
     role: "Events Lead",
     body: "Keeps forty nights a month running and knows everyone's name.",
   },
   {
     slot: "Photo of Kit",
+    src: "/photos/team-kit.webp",
+    alt: "Kit, the learn-to-play guide, smiling against a soft grey background",
     name: "Kit",
     role: "Learn-to-Play Guide",
     body: "The friendliest first table in the shop — teaches anything, judges nothing.",
@@ -66,7 +74,10 @@ const philosophy = [
     <div class="wrap">
       <div class="spotlight-grid">
         <div class="spotlight-media">
-          <ImageSlot label="Portrait of Sam, the owner, at the shop" />
+          <ImageSlot
+            src="/photos/team-sam-portrait.webp"
+            alt="Sam, the owner, smiling against a warm neutral background"
+          />
           <span class="badge">Sam · Owner &amp; DM</span>
         </div>
         <div class="spotlight-body">
@@ -90,7 +101,7 @@ const philosophy = [
         {
           crew.map((m) => (
             <div class="team-card">
-              <ImageSlot label={m.slot} />
+              <ImageSlot label={m.slot} src={m.src} alt={m.alt} />
               <h3>{m.name}</h3>
               <p class="role">{m.role}</p>
               <p>{m.body}</p>

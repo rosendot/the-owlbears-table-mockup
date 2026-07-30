@@ -1,0 +1,36 @@
+Source: Pexels (https://www.pexels.com/license/) — free commercial use, no
+attribution required. Recorded here for provenance only.
+
+Filenames below are the images that actually ship. (The fetch script rewrites
+this file per run, so it had only kept the final search — these were recovered
+from the run logs.)
+
+--- Staff portraits (about) ---
+team-sam-portrait.webp   DΛVΞ GΛRCIΛ          https://www.pexels.com/photo/35555182/
+team-sam.webp            DΛVΞ GΛRCIΛ          https://www.pexels.com/photo/35555182/
+team-rosa.webp           Monstera Production  https://www.pexels.com/photo/7114332/
+team-devon.webp          Manass Rex           https://www.pexels.com/photo/29690107/
+team-kit.webp            Kawê Rodrigues       https://www.pexels.com/photo/16459033/
+
+--- Play space (hero + gallery) ---
+ps-hero.webp             Dương Nhân
+ps-rpg-room.webp         Pavel Danilyuk
+ps-tournament.webp       Jan Wright
+ps-library.webp          Egidijus Bielskis
+ps-snack-bar.webp        RDNE Stock project
+ps-minis.webp            Thới Nam Cao
+ps-party.webp            Pavel Danilyuk
+ps-card-tables.webp      SevenStorm JUHASZIMRUS
+ps-dnd-table.webp        Pavel Danilyuk
+ps-counter.webp          Pixabay
+ps-corner.webp           Pavel Danilyuk
+
+--- Homepage category tiles ---
+cat-board.webp           Mike
+cat-rpg.webp             Lucas Pezeta
+cat-cards.webp           Efnan babahanoğlu
+cat-dice.webp            Magda Ehlers
+
+--- Not stock ---
+The eight prod-*.webp product shots are AI-generated. The products they show
+are invented titles, not real published games — see the note in shop.astro.
