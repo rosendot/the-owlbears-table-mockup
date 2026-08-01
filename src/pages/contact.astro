@@ -6,14 +6,16 @@ import CrumbBar from "../components/CrumbBar.astro";
 const ADDRESS = "128 Wickenden St, Providence, RI 02903";
 const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS)}&z=16&output=embed`;
 
+// `index` matches JS getDay(): 0 = Sunday. Today's row is marked client-side
+// rather than hardcoded, so it follows the visitor's actual day.
 const hours = [
-  { day: "Monday", time: "Closed", closed: true, today: false },
-  { day: "Tuesday", time: "12:00 – 10:00 pm", closed: false, today: false },
-  { day: "Wednesday", time: "12:00 – 10:00 pm", closed: false, today: true },
-  { day: "Thursday", time: "12:00 – 10:00 pm", closed: false, today: false },
-  { day: "Friday", time: "12:00 – 10:00 pm", closed: false, today: false },
-  { day: "Saturday", time: "12:00 – 10:00 pm", closed: false, today: false },
-  { day: "Sunday", time: "12:00 – 10:00 pm", closed: false, today: false },
+  { day: "Monday", time: "Closed", closed: true, index: 1 },
+  { day: "Tuesday", time: "12:00 – 10:00 pm", closed: false, index: 2 },
+  { day: "Wednesday", time: "12:00 – 10:00 pm", closed: false, index: 3 },
+  { day: "Thursday", time: "12:00 – 10:00 pm", closed: false, index: 4 },
+  { day: "Friday", time: "12:00 – 10:00 pm", closed: false, index: 5 },
+  { day: "Saturday", time: "12:00 – 10:00 pm", closed: false, index: 6 },
+  { day: "Sunday", time: "12:00 – 10:00 pm", closed: false, index: 0 },
 ];
 ---
 
@@ -141,23 +143,20 @@ const hours = [
         <p class="eyebrow">When we're open</p>
         <h2>Come by any day but Monday.</h2>
       </div>
-      <div class="hours-card">
-        <div class="hours-status">
-          <span class="dot"></span>
-          <b>Open now</b>
-          <span>Closes 10pm</span>
+      <div class="hours-card" data-hours>
+        <div class="hours-head">
+          <span class="hh-title">The shop</span>
+          <span class="hh-pill" data-hours-label>Open now</span>
+          <span class="hh-sub" data-hours-sub>Closes 10pm</span>
         </div>
         <div class="hours-rows">
           {
             hours.map((h) => (
               <div
-                class={[
-                  "hours-row",
-                  h.today ? "today" : "",
-                  h.closed ? "closed-day" : "",
-                ]
+                class={["hours-row", h.closed ? "closed-day" : ""]
                   .filter(Boolean)
                   .join(" ")}
+                data-day={h.index}
               >
                 <span class="day">{h.day}</span>
                 <span class="time">{h.time}</span>
@@ -182,3 +181,38 @@ const hours = [
     </div>
   </section>
 </Layout>
+
+<script>
+  // Hours card: mark today's row and set the status pill. The shop runs
+  // 12pm–10pm Tue–Sun and is closed Mondays. Both were previously hardcoded
+  // (always "Open now", always Wednesday), so they only read correctly one
+  // day a week.
+  const OPEN_HOUR = 12;
+  const CLOSE_HOUR = 22;
+
+  const hoursCard = document.querySelector("[data-hours]");
+  if (hoursCard) {
+    const now = new Date();
+    const day = now.getDay(); // 0 Sun … 6 Sat
+    const hour = now.getHours() + now.getMinutes() / 60;
+    const isOpen = day !== 1 && hour >= OPEN_HOUR && hour < CLOSE_HOUR;
+
+    hoursCard
+      .querySelector(`.hours-row[data-day="${day}"]`)
+      ?.classList.add("today");
+
+    // The pill carries the state as text + fill; there's no status dot.
+    const label = hoursCard.querySelector("[data-hours-label]");
+    const sub = hoursCard.querySelector("[data-hours-sub]");
+    if (label) {
+      label.textContent = isOpen ? "Open now" : "Closed";
+      label.classList.toggle("closed", !isOpen);
+    }
+    if (sub) {
+      if (isOpen) sub.textContent = "Closes 10pm";
+      else if (day === 1) sub.textContent = "Closed Mondays — opens Tuesday noon";
+      else sub.textContent =
+        hour < OPEN_HOUR ? "Opens today at noon" : "Opens tomorrow at noon";
+    }
+  }
+</script>

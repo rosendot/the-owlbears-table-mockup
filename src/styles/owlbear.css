@@ -382,11 +382,12 @@ a { color: inherit; }
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .sc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--color-secondary); }
-.sc-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
-.sc-ico { width: 48px; height: 48px; flex: none; border-radius: var(--radius-md); background: var(--ind-tint); color: var(--color-primary); display: grid; place-items: center; font-family: var(--font-heading); font-style: italic; font-size: 1.5rem; font-weight: 700; }
-.sc-price { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-weight: 700; padding: 5px 12px; border-radius: var(--radius-full); background: var(--lav-tint); color: var(--color-primary-dark); }
+/* Day/time left, price right, on one line — they're both metadata, so pairing
+   them saves a row over stacking the price above its own line. */
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.sc-price { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-weight: 700; padding: 5px 12px; border-radius: var(--radius-full); background: var(--lav-tint); color: var(--color-primary-dark); flex: none; }
 .sc-price.free { background: rgba(67,56,202,.10); }
-.sc-when { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-weight: 700; color: var(--color-primary); margin: 0 0 var(--space-2); }
+.sc-when { font-size: var(--text-sm); text-transform: uppercase; letter-spacing: var(--tracking-wide); font-weight: 700; color: var(--color-primary); }
 .sc-card h3 { font-family: var(--font-heading); font-size: var(--text-2xl); color: var(--color-dark); margin: 0 0 var(--space-3); font-weight: 700; line-height: var(--leading-snug); }
 .sc-card p { font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--color-text-light); margin: 0 0 var(--space-6); flex: 1; }
 .sc-link { font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--color-primary); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: gap .18s ease; }
@@ -565,12 +566,14 @@ a { color: inherit; }
 /* ===== HOURS CARD ===== */
 .hours-sec { background: var(--color-cream); }
 .hours-card { max-width: var(--max-w-sm); margin: 0 auto; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-sm); }
-.hours-status { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-8); background: var(--color-dark); color: var(--color-cream); }
-.hours-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-secondary); box-shadow: 0 0 0 4px rgba(167,139,250,.25); }
-.hours-status .dot.closed { background: #8a86a8; box-shadow: 0 0 0 4px rgba(138,134,168,.2); }
-.hours-status b { font-family: var(--font-heading); font-size: var(--text-xl); }
-.hours-status span { font-size: var(--text-sm); color: rgba(255,255,255,.7); margin-left: auto; }
-.hours-rows { padding: var(--space-4) var(--space-8) var(--space-6); }
+/* Hours header — the state lives in a text pill rather than a status light,
+   so there's no coloured dot to decode. */
+.hours-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-8); background: var(--color-dark); color: var(--color-cream); flex-wrap: wrap; }
+.hours-head .hh-title { font-family: var(--font-heading); font-size: var(--text-xl); }
+.hours-head .hh-pill { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-wide); padding: 4px var(--space-3); border-radius: var(--radius-full); background: var(--color-secondary); color: var(--color-dark); white-space: nowrap; }
+.hours-head .hh-pill.closed { background: rgba(255,255,255,.14); color: rgba(255,255,255,.8); }
+.hours-head .hh-sub { font-size: var(--text-sm); color: rgba(255,255,255,.7); margin-left: auto; }
+.hours-rows { padding: var(--space-6) var(--space-8); }
 .hours-row { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-lg); }
 .hours-row:last-child { border-bottom: 0; }
 .hours-row.today { font-weight: 700; }

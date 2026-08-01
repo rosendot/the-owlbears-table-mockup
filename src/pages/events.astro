@@ -5,7 +5,6 @@ import CtaBanner from "../components/CtaBanner.astro";
 
 const lineup = [
   {
-    icon: "d20",
     price: "Free",
     free: true,
     when: "Wed · 6pm",
@@ -13,7 +12,6 @@ const lineup = [
     body: "Drop-in D&D 5e with a rotating cast of DMs. Bring a character or roll one up at the table — one-shots welcome.",
   },
   {
-    icon: "✦",
     price: "$5",
     free: false,
     when: "Fri · 6pm",
@@ -21,7 +19,6 @@ const lineup = [
     body: "The best FNM in the state. Draft or Standard, casual-friendly, small prizes. Decks to borrow if you're just trying it.",
   },
   {
-    icon: "◓",
     price: "Free",
     free: true,
     when: "Sat · 1pm",
@@ -29,7 +26,6 @@ const lineup = [
     body: "All ages, all levels. Trade, battle, and collect league promos. A great first event for younger players and families.",
   },
   {
-    icon: "▦",
     price: "Free",
     free: true,
     when: "Sun · 5pm",
@@ -37,7 +33,6 @@ const lineup = [
     body: "Open tables, the whole library, and a host to teach whatever's on the shelf. Come solo — we'll find you a group.",
   },
   {
-    icon: "♛",
     price: "$5",
     free: false,
     when: "Thu · 6pm",
@@ -45,7 +40,6 @@ const lineup = [
     body: "Four-player Magic Commander, pods for every power level. New to the format? We'll seat you with a friendly table.",
   },
   {
-    icon: "✎",
     price: "Free",
     free: true,
     when: "Sat · 12pm",
@@ -155,10 +149,9 @@ const faqTabs = [
           lineup.map((e) => (
             <article class="sc-card">
               <div class="sc-top">
-                <span class="sc-ico">{e.icon}</span>
+                <span class="sc-when">{e.when}</span>
                 <span class={e.free ? "sc-price free" : "sc-price"}>{e.price}</span>
               </div>
-              <p class="sc-when">{e.when}</p>
               <h3>{e.title}</h3>
               <p>{e.body}</p>
               <a class="sc-link" href="/play-space/">
