@@ -30,6 +30,18 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL("/og-image.png", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL("/og-image.png", Astro.site)} />
+
+    <!-- Brand icons — generated from the emblem by .brand/build-assets.mjs.
+         Full-colour owlbear crest; WebP on the web, PNG for Apple touch. -->
+    <link rel="icon" type="image/webp" sizes="32x32" href="/favicon-32.webp" />
+    <link rel="icon" type="image/webp" sizes="192x192" href="/icon-192.webp" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
