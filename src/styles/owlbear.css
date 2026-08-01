@@ -451,8 +451,12 @@ a { color: inherit; }
 .gal-item:hover .gal-cap { opacity: 1; }
 .lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(17,14,36,.94); display: none; align-items: center; justify-content: center; padding: var(--space-8); }
 .lightbox.open { display: flex; }
-.lightbox .lb-frame { position: relative; width: min(1000px, 92vw); height: min(72vh, 720px); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
-.lightbox .lb-frame .img-slot { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The frame sizes to whichever tile was opened — the gallery mixes 1:1 and 2:1,
+   so a fixed box letterboxes one shape or the other. aspect-ratio is set per
+   tile in owlbear.ts; max-height keeps a square inside the viewport. */
+.lightbox .lb-frame { position: relative; width: min(1000px, 92vw); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+.lightbox .lb-frame .img-slot { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: min(72vh, 720px); }
+.lightbox .lb-frame .img-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .lightbox .lb-cap { position: absolute; left: 50%; bottom: var(--space-6); transform: translateX(-50%); z-index: 205; color: var(--color-cream); font-size: var(--text-base); font-weight: 600; letter-spacing: .3px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .lb-btn { position: absolute; z-index: 205; width: 52px; height: 52px; border-radius: var(--radius-full); border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: var(--color-cream); font-size: 1.5rem; cursor: pointer; display: grid; place-items: center; transition: background .18s ease; }
 .lb-btn:hover { background: rgba(255,255,255,.2); }

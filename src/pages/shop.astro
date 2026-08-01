@@ -98,12 +98,16 @@ const products = [
 const rows = [
   {
     slot: "A staffer demoing a game at the counter",
+    src: "/photos/shop-demo-counter.webp",
+    alt: "A staffer dealing out cards across the wooden counter to a customer leaning in",
     eyebrow: "Ask us anything",
     title: "Not sure what to get? Ask us.",
     body: "Tell us who's playing and how much time you've got — we'll pull three games off the shelf and tell you the honest truth about each. No upsell, no wrong answers.",
   },
   {
     slot: "The trading card counter with singles binders",
+    src: "/photos/shop-card-counter.webp",
+    alt: "The trading card counter — a glass case of sleeved singles with binders open on top",
     eyebrow: "For the collectors",
     title: "Pull List & pre-orders",
     body: "Reserve singles, lock in a booster box, or start a pull list so the cards you want are waiting behind the counter. Set it once — we'll hold your releases every week.",
@@ -162,7 +166,7 @@ const rows = [
           rows.map((r, i) => (
             <div class={i % 2 === 1 ? "fa-row flip" : "fa-row"}>
               <div class="fa-media">
-                <ImageSlot label={r.slot} />
+                <ImageSlot label={r.slot} src={r.src} alt={r.alt} />
               </div>
               <div class="fa-body">
                 <p class="eyebrow">{r.eyebrow}</p>

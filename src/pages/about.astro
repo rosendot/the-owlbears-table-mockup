@@ -48,12 +48,16 @@ const crew = [
 const philosophy = [
   {
     slot: "A staffer teaching a game to a new player",
+    src: "/photos/about-teaching.webp",
+    alt: "A staffer leaning over a board explaining a rule to a new player at a small table",
     eyebrow: "How we do it",
     title: "We'd rather teach than upsell.",
     body: "Nobody here works on commission, and nobody's going to push a $90 box on you. If a $25 game is the right one for your group, that's the one we'll hand you — and we'll teach you to play it before you pay for it.",
   },
   {
     slot: "The shop as a community hangout, people at tables",
+    src: "/photos/about-hangout.webp",
+    alt: "The shop on a busy night — every table full, groups mid-game under warm pendant lighting",
     eyebrow: "Why we're here",
     title: "A third place for Providence.",
     body: "Not home, not work — a place to just be, with something to do and people to do it with. Some folks come to buy, some come to play, and plenty come just to hang out on the couch and watch a game unfold. All of it's welcome.",
@@ -120,7 +124,7 @@ const philosophy = [
           philosophy.map((r, i) => (
             <div class={i % 2 === 1 ? "fa-row flip" : "fa-row"}>
               <div class="fa-media">
-                <ImageSlot label={r.slot} />
+                <ImageSlot label={r.slot} src={r.src} alt={r.alt} />
               </div>
               <div class="fa-body">
                 <p class="eyebrow">{r.eyebrow}</p>

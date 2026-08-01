@@ -20,7 +20,7 @@ const gallery = [
   { wide: false, cap: "A birthday party set up in the back room", label: "Birthday party setup", src: "/photos/ps-party.webp", alt: "A group laughing around a table mid-game", short: "Party setup" },
   { wide: false, cap: "Card tables ready for Commander night", label: "Card tables", src: "/photos/ps-card-tables.webp", alt: "Chess tables set up and waiting for players", short: "Card tables" },
   { wide: true, cap: "A full D&D table, six players deep", label: "Full D&D table", src: "/photos/ps-dnd-table.webp", alt: "A full table of players deep in a game session", short: "Game night in full swing" },
-  { wide: false, cap: "The front counter and staff picks", label: "Front counter", src: "/photos/ps-counter.webp", alt: "Dice and game pieces on a board, close up", short: "Front counter" },
+  { wide: false, cap: "The front counter and staff picks", label: "Front counter", src: "/photos/ps-front-counter.webp", alt: "The front counter with a register and a shelf of staff-pick boxes, shelves of games behind", short: "Front counter" },
   { wide: false, cap: "A cozy two-player corner by the window", label: "Cozy corner table", src: "/photos/ps-corner.webp", alt: "An overhead view of hands playing a tile game with drinks on the table", short: "Corner table" },
 ];
 
@@ -118,6 +118,9 @@ const tiers = [
             <button
               class={g.wide ? "gal-item wide" : "gal-item"}
               data-cap={g.cap}
+              data-src={g.src}
+              data-alt={g.alt}
+              data-ratio={g.wide ? "2 / 1" : "1 / 1"}
             >
               <ImageSlot label={g.label} src={g.src} alt={g.alt} />
               <span class="gal-cap">{g.short}</span>
@@ -178,8 +181,8 @@ const tiers = [
     <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
     <button class="lb-btn lb-next" aria-label="Next">›</button>
     <div class="lb-frame">
-      <div class="img-slot">
-        <span class="slot-label"></span>
+      <div class="img-slot has-image" id="lbView">
+        <img id="lbImg" src="" alt="" />
       </div>
     </div>
     <div class="lb-cap"></div>

@@ -117,20 +117,27 @@ if (faqTabsWrap) {
 }
 
 /* --- Lightbox gallery ---
-   With no real photos yet the overlay shows the caption of the tapped tile.
-   Once ImageSlot gets a `src`, swap the placeholder for an <img> here too. */
+   The overlay mirrors whichever tile was tapped: same photo, full size, with
+   the long caption underneath. */
 const lightbox = document.getElementById("lightbox");
 if (lightbox) {
   const galItems = Array.from(document.querySelectorAll<HTMLElement>(".gal-item"));
-  const lbLabel = lightbox.querySelector<HTMLElement>(".slot-label");
+  const lbView = lightbox.querySelector<HTMLElement>("#lbView");
+  const lbImg = lightbox.querySelector<HTMLImageElement>("#lbImg");
   const lbCap = lightbox.querySelector<HTMLElement>(".lb-cap");
   let current = 0;
 
   const openAt = (n: number) => {
     current = (n + galItems.length) % galItems.length;
     const cap = galItems[current].dataset.cap ?? "";
+    const tile = galItems[current];
     if (lbCap) lbCap.textContent = cap;
-    if (lbLabel) lbLabel.textContent = cap;
+    if (lbImg) {
+      lbImg.src = tile.dataset.src ?? "";
+      lbImg.alt = tile.dataset.alt ?? "";
+    }
+    // Tiles are 1:1 or 2:1 — match the frame so neither shape is letterboxed.
+    if (lbView && tile.dataset.ratio) lbView.style.aspectRatio = tile.dataset.ratio;
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
   };
