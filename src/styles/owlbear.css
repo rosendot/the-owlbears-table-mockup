@@ -26,6 +26,7 @@
   --lav-tint:  rgba(167, 139, 250, 0.14);
   --ind-tint:  rgba(67, 56, 202, 0.08);
   --header-h: 84px;
+  --anno-h: 38px;
 }
 
 html { scroll-behavior: smooth; }
@@ -92,6 +93,9 @@ a { color: inherit; }
 .announce {
   background: var(--color-dark); color: var(--color-cream);
   display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+  /* Fixed height so the hero can subtract it and land exactly at the fold.
+     Was padding-derived, which left the total un-computable in CSS. */
+  min-height: var(--anno-h);
   padding: 10px var(--space-12) 10px var(--space-6);
   font-size: var(--text-sm); font-weight: 500; letter-spacing: .2px;
   position: relative; text-align: center;
@@ -160,7 +164,13 @@ a { color: inherit; }
 /* ===== HOME HERO (split) ===== */
 .hero-home {
   display: grid; grid-template-columns: 1.05fr 1fr;
-  min-height: calc(88vh - var(--header-h)); background: var(--color-dark);
+  /* Full-viewport hero — studio convention. The announce bar and header sit
+     above the hero rather than over it, so their heights come off the top:
+     bar + header + hero fill the viewport exactly. svh keeps iOS's collapsing
+     address bar from cropping it; the vh line is the older-browser fallback. */
+  min-height: calc(100vh - var(--header-h) - var(--anno-h));
+  min-height: calc(100svh - var(--header-h) - var(--anno-h));
+  background: var(--color-dark);
 }
 .hero-home .hh-body {
   display: flex; flex-direction: column; justify-content: center;
