@@ -14,7 +14,7 @@ const { active } = Astro.props;
       <img class="mark" src="/emblem.png" alt="" width="46" height="46" aria-hidden="true" />
       <span class="name">The Owlbear's Table<small>Providence · RI</small></span>
     </a>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Primary">
       {
         navItems.map((item) => (
           <a
@@ -27,7 +27,7 @@ const { active } = Astro.props;
       }
       <a class="btn" href="/play-space/">Book a Table</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>

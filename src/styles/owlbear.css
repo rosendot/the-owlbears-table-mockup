@@ -29,7 +29,9 @@
   --anno-h: 38px;
 }
 
-html { scroll-behavior: smooth; }
+/* scroll-padding-top keeps an in-page anchor jump from parking its target
+   under the sticky bar. */
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -637,12 +639,83 @@ a { color: inherit; }
 .foot-concept a { color: rgba(255,255,255,.62); text-decoration: underline; text-underline-offset: 2px; }
 .foot-concept a:hover { color: var(--color-cream); }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE =====
+   Two blocks, ordered widest → narrowest so a narrower query wins at equal
+   specificity.
+
+   The header/drawer breakpoint is 980px, not 720px. Six nav links plus the
+   183px "Book a Table" CTA are 691px wide, so below ~980px the nav runs into
+   the brand — measured, the brand/nav gap is 14px at 980 and 0 by 960. And
+   because .site-header is `position: sticky` rather than fixed, that
+   collision became a genuine horizontal scrollbar rather than invisible
+   overflow: 758px of content in a 721px viewport.
+
+   980 also happens to be where the layout grids already collapse, so the
+   header work folds into the existing query — no third block needed. Do not
+   push it to 1024: the nav still fits there with 58px to spare, and moving it
+   would drop a common laptop width into the drawer for no reason. */
 @media (max-width: 980px) {
+  /* Hide the header CTA — it is the same node that reappears in the drawer,
+     so the child combinator is required. Nothing is lost: "Book a Table"
+     is also the last item in the open drawer. */
+  .nav > .lnk { display: none; }
+  .nav > .btn { display: none; }
+  .nav-toggle { display: block; padding: 10px; width: 44px; height: 46px; }
+  .site-header .wrap { padding-right: var(--space-4); }
+
+  /* The drawer anchors to --drawer-top, NOT to --header-h.
+
+     This header is `position: sticky`, not fixed, and the announcement bar
+     sits above it in normal flow — 98px tall on a phone, where it wraps to
+     three lines. So at the top of the page the header's bottom edge is at
+     98 + 64 = 162px, while `top: var(--header-h)` would put a fixed drawer at
+     64px: 98px too high, covering the bar and the burger with it. (Every
+     previous mockup had a fixed header, where --header-h is always right.)
+
+     owlbear.ts keeps --drawer-top equal to the header's live bottom edge, so
+     the panel stays attached whether the bar is at rest, scrolled away, or
+     dismissed. The fallback below is the un-scripted case. */
+  :root { --drawer-top: var(--header-h); }
+  .nav.open {
+    position: fixed; top: var(--drawer-top); left: 0; right: 0; z-index: 40;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--color-dark);
+    padding: var(--space-4) var(--space-6) var(--space-6);
+    box-shadow: var(--shadow-lg);
+    /* A landscape phone has ~360px of height; six links plus a button do not
+       fit, so the panel has to be able to scroll itself. */
+    max-height: calc(100svh - var(--drawer-top));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .nav.open > .lnk { display: block; padding: var(--space-4) 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav.open > .btn { display: flex; margin-top: var(--space-4); justify-content: center; }
+
+  /* Scrim under the drawer and over the page — also the tap target that
+     closes it. */
+  .site-header:has(.nav.open)::after {
+    content: ""; position: fixed; inset: var(--drawer-top) 0 0;
+    z-index: 30; background: rgba(17, 14, 36, .55); pointer-events: none;
+  }
+
+  /* --- layout (same breakpoint, was already here) --- */
   .feature-grid, .menu-grid, .team-grid, .gal-grid { grid-template-columns: repeat(2, 1fr); }
-  .mc-grid, .sc-grid, .tier-grid { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr) rather than a bare 1fr on every stacked grid. A bare `1fr`
+     is minmax(auto, 1fr), and that `auto` is the item's *min-content* width —
+     which is how .cs-grid floored the contact page at 326px and forced the
+     browser to zoom the whole page out. It costs nothing when the content
+     already fits. */
+  .mc-grid, .sc-grid, .tier-grid { grid-template-columns: minmax(0, 1fr); }
   .tier.popular { transform: none; }
-  .spotlight-grid, .fa-row, .cs-grid, .mapembed-grid, .hero-split, .hero-home { grid-template-columns: 1fr; }
+  .spotlight-grid, .fa-row, .cs-grid, .mapembed-grid, .hero-split, .hero-home { grid-template-columns: minmax(0, 1fr); }
+
+  /* An email address is a single unbreakable token — hey@owlbearstable.com is
+     wider than a phone-width column and props the layout open on its own. */
+  .contact-row .v, .foot-news p, .foot-col p, .cs-info p { overflow-wrap: anywhere; }
+
+  /* iOS Safari zooms the page when a field under 16px takes focus, and
+     --text-base is 0.95rem = 15.2px. This belongs at 980, not 720 — an iPad
+     is a touch device and zooms identically. */
+  .field input, .field select, .field textarea, .news-form input { font-size: 16px; }
   .fa-row.flip .fa-media { order: 0; }
   .spotlight-media { aspect-ratio: 16/10; }
   .steps { grid-template-columns: repeat(2, 1fr); gap: var(--space-10); }
@@ -653,16 +726,164 @@ a { color: inherit; }
   .hero-split .hs-media, .hero-home .hh-media { min-height: 320px; }
 }
 @media (max-width: 720px) {
-  .nav .lnk { display: none; }
-  .nav-toggle { display: block; }
-  .nav.open { position: fixed; top: var(--header-h); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--color-dark); padding: var(--space-4) var(--space-6) var(--space-6); box-shadow: var(--shadow-lg); }
-  .nav.open .lnk { display: block; padding: var(--space-4) 0; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .nav.open .btn { margin-top: var(--space-4); justify-content: center; }
-  .feature-grid, .menu-grid, .team-grid, .gal-grid, .form-grid { grid-template-columns: 1fr; }
-  .gal-item.wide { grid-column: span 1; aspect-ratio: 1/1; }
-  .stat-grid, .steps { grid-template-columns: 1fr; gap: var(--space-8); }
+  /* 84px is a desktop bar — a tenth of an 844px phone screen before any
+     content. Retune the token rather than hardcoding a height: --header-h is
+     also read by .nav.open's `top` and by the hero's viewport subtraction. */
+  :root { --header-h: 64px; }
+  /* .scrolled's 70px is a desktop figure too. On a 64px mobile bar it makes
+     the header *taller* on scroll while the drawer stays anchored to
+     --header-h, tucking the panel under the bar it hangs from. */
+  .site-header.scrolled { height: var(--header-h); }
+  .brand .mark { width: 38px; height: 38px; }
+  .brand .name { font-size: var(--text-xl); }
+
+  /* --- Touch targets (WCAG 2.5.8). Pad the control, don't resize the mark:
+     the announce close is a 26px circle and the slider dots are 10px, and
+     both read correctly at those sizes — it is the hit area that is short.
+     background-clip: content-box keeps the padding transparent so the fill
+     still paints at the designed size. --- */
+  .announce .ann-close {
+    width: 44px; height: 44px; padding: 9px;
+    background-clip: content-box; right: var(--space-2);
+  }
+  .announce { padding-right: var(--space-16); flex-wrap: wrap; row-gap: 0; }
+  /* The line-up link is a flex sibling of the message, not a link inside a
+     sentence, so the WCAG inline-prose exemption does not cover it. The bar
+     already wraps to two lines on a phone, so the padding costs nothing. */
+  .announce > a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  .t-dot {
+    width: 10px; height: 10px; padding: 17px;
+    background-clip: content-box; box-sizing: content-box;
+  }
+  /* scale(1.25) would now grow the *padded* 44px button into its neighbour,
+     not the dot. Colour alone carries the active state. And .t-dot.active
+     sets `background` (shorthand), which resets background-clip to
+     border-box — so it has to be re-asserted or the active fill covers the
+     whole 44px button and reads as a third control. */
+  .t-dot.active { transform: none; background-clip: content-box; }
+  .t-dots { gap: 0; margin-top: var(--space-6); }
+
+  .foot-social a { width: 44px; height: 44px; }
+
+  /* Card-footer links are standalone controls, not inline links in a
+     sentence, so WCAG's inline-prose exemption does not apply. Pad
+     vertically and pull the margin back so the card does not grow. */
+  .sc-link, .mc-card .mc-go {
+    padding: 14px 0; margin: -14px 0;
+  }
+  .contact-row .v a, .foot-news p a { display: inline-block; padding: var(--space-3) 0; }
+  /* Short labels ("Home", "RPGs") fail on *width* once the height is fixed —
+     min-width carries them without stretching a long label. */
+  .crumbs a, .crumbs .here { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .crumbs { gap: var(--space-2); margin-bottom: var(--space-2); }
+  /* The brand is a 38px logo lockup; give the link itself the height rather
+     than scaling the mark back up. */
+  .brand { min-height: 44px; }
+
+  .menu-tab, .faq-tab { min-height: 44px; min-width: 44px; }
+
+  /* Overlay cards stay one-up, but tighten the chrome: --space-8 of inner
+     padding is 64px of a 302px card, and the 340px min-height is a desktop
+     figure sized against a four-across row. */
+  .mc-card { min-height: 260px; }
+  .mc-card .mc-inner { padding: var(--space-5); }
+  .mc-card h3 { font-size: var(--text-2xl); }
+
+  /* Section chrome — --space-16 of vertical padding is 128px per section,
+     and there are five to nine of them per page. */
+  .section-head { margin-bottom: var(--space-8); }
+  .section-head p { font-size: var(--text-lg); }
+  /* clamp(2.4rem, 5vw, 3.8rem): 5vw is 16px at 320px, so the 2.4rem *floor*
+     wins and renders 38.4px into a 288px column — eight words over four
+     lines. Give the floor a mobile value; the vw term still governs upward. */
+  .crumb-bar h1 { font-size: clamp(1.75rem, 7vw, 2.4rem); }
+  .fa-rows { gap: var(--space-10); }
+  .fa-body p, .pillar p, .step p, .faq-item .ans p { font-size: var(--text-base); line-height: var(--leading-relaxed); }
+  .faq-item summary { padding: var(--space-4) var(--space-5); font-size: var(--text-lg); }
+  .faq-item .ans { padding: 0 var(--space-5) var(--space-5); }
+  .sc-card { padding: var(--space-6); }
+  .tier { padding: var(--space-6); }
+  .res-form h3, .cs-info h3, .mapembed .contact-card h3 { font-size: var(--text-2xl); }
+  .hours-rows { padding: var(--space-5); }
+  .hours-head { padding: var(--space-4) var(--space-5); }
+
+  /* min-height: 440px is sized against the contact card beside it on desktop.
+     Stacked there is nothing to match and it becomes half the section. */
+  .map-box { min-height: 300px; }
+  .btn { padding-top: var(--space-3); padding-bottom: var(--space-3); min-height: 44px; }
+  .news-form button { min-height: 44px; }
+  .lb-btn { width: 48px; height: 48px; }
+
+  .feature-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* --- Card grids: paired only where the card's *contents* survive 145px.
+     Measured all of them; the answer is different for each, and height alone
+     is not the test — line length decides it. --- */
+
+  /* Shop products: 3227 → 1032px. Two-up with the blurb visible is 14
+     characters per line — a ragged column of single words — so the blurb goes
+     sr-only rather than display:none: the text stays in the DOM for screen
+     readers and search, and every card keeps the photo, name, price and tag,
+     which is what you scan a shop grid for. */
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .m-body { padding: var(--space-4); }
+  .m-body p {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;
+  }
+  .m-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  /* The category tag repeats what the filter tabs above already say, and at
+     145px "Board Games" wraps to two lines, so rows in the same grid row end
+     up different heights. Drop the tracking and let it sit on one line. */
+  .m-tag { letter-spacing: var(--tracking-tight); }
+  .team-card .role { letter-spacing: var(--tracking-tight); }
+
+  /* Crew: 2396 → 717px. Same call as the shop blurb — two-up with the bio
+     visible is 21 CPL, so the bio goes sr-only and the card keeps the face,
+     the name and the role, which is what a crew grid is for. */
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  /* :not(.role) matters — .role is a two-word job title, and a crew card with
+     a face and a name but no "Owner & Dungeon Master" under it reads as
+     unfinished. Only the multi-sentence bio comes out. */
+  .team-card p:not(.role) {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* Gallery: 3164 → 942px, and the captions are hover overlays so line length
+     is unaffected. The 2:1 tiles keep spanning both columns. */
+  .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .gal-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+
+  /* NOT paired, each measured and rejected:
+       .mc-grid   — overlay cards. The title is --text-3xl painted on the photo;
+                    two-up the photo GREW to 517px and the body hit 11 CPL.
+       .sc-grid   — five event cards with a 25-word body: 1735 → 1773px. Worse.
+       .tier-grid — three tiers leave an orphan: 1432 → 1739px. Worse. */
+  /* Stats pair — each cell is a number and two or three words. The ::after
+     dividers are drawn between columns for the desktop 4-up row and read as
+     stray marks once the grid wraps. */
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
   .stat:not(:last-child)::after { display: none; }
-  .footer-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+  /* .steps stays one-up: unlike the stat cells, each step's sentence IS the
+     content. Two-up saves 276px and costs 19 CPL — a ragged column of single
+     words — so it is not worth it. */
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+
+  /* Footer: keep two columns all the way down, do NOT fall back to one.
+     Measured both ways at 320px — six full-height rows cost more than the
+     three labels that wrap in a half-width column. The brand blurb and the
+     visit/newsletter block span both columns; a 40ch paragraph, a postal
+     address and an email input do not survive a 140px column. */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8) var(--space-6); }
+  .footer-grid > div:first-child, .footer-grid > .foot-news { grid-column: 1 / -1; }
+  /* Footer links are 18px of line in a dense list. Pad rather than resize —
+     --space-3 top and bottom clears 44px; --space-2 lands at 34 and still
+     fails. Collapsing the list gap pays for most of the added height. */
+  .foot-col ul { gap: 0; }
+  .foot-col ul a { display: block; padding: 13px 0; }
+
   .section { padding: var(--space-12) var(--space-5); }
   .res-form { padding: var(--space-6); }
 }

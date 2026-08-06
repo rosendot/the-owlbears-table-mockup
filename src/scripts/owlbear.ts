@@ -37,16 +37,130 @@ if (header) {
 const navToggle = document.getElementById("navToggle");
 const nav = document.getElementById("nav");
 if (navToggle && nav) {
-  navToggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+  const focusables = () =>
+    Array.from(nav.querySelectorAll<HTMLElement>("a[href]")).filter(
+      (el) => el.offsetParent !== null,
+    );
+
+  const isOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+
+  // The drawer is position:fixed but the header is position:sticky with the
+  // announcement bar above it in normal flow, so the header's bottom edge
+  // moves as the page scrolls (162px at rest, 64px once the bar has scrolled
+  // away, and different again if the bar was dismissed). Publishing that live
+  // edge as --drawer-top keeps the panel and its scrim attached to the bar
+  // instead of opening 98px too high, on top of the burger.
+  const syncDrawerTop = () => {
+    const bottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+    document.documentElement.style.setProperty("--drawer-top", `${Math.max(0, Math.round(bottom))}px`);
+  };
+
+  // Scroll lock. `overflow: hidden` on <body> alone is not enough here: the
+  // scroll lives on the document, so hiding the overflow reflows the page and
+  // *drops* the scroll offset — opening the drawer at scrollY 500 jumped the
+  // page to 78 and closing it left the reader somewhere else entirely.
+  // Pinning the body at a negative offset holds the position exactly, and it
+  // is also the only variant iOS Safari honours.
+  let lockedY = 0;
+  const lockScroll = () => {
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.overflow = "hidden";
+  };
+  const unlockScroll = () => {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.overflow = "";
+    window.scrollTo(0, lockedY);
+  };
+
+  const openNav = () => {
+    // Read the scroll offset and the header's edge BEFORE touching the DOM.
+    // Adding .open makes the nav position:fixed, which pulls it out of flow
+    // and reflows the document; near a sticky header that reflow fires a
+    // scroll event that resets scrollY to 0. Reading afterwards recorded 78
+    // instead of 500, and closing the drawer dumped the reader 400px up the
+    // page.
+    lockedY = window.scrollY;
+    syncDrawerTop();
+
+    nav.classList.add("open");
+    navToggle.setAttribute("aria-expanded", "true");
+    navToggle.setAttribute("aria-label", "Close menu");
+    lockScroll();
+    // preventScroll: focusing the first link inside the fixed panel otherwise
+    // nudges the pinned body, so closing the drawer restored 886 instead of
+    // the 900 it was opened at.
+    focusables()[0]?.focus({ preventScroll: true });
+    document.addEventListener("keydown", onKeydown);
+  };
+
+  const closeNav = (restoreFocus = true) => {
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open menu");
+    unlockScroll();
+    document.removeEventListener("keydown", onKeydown);
+    if (restoreFocus) navToggle.focus({ preventScroll: true });
+  };
+
+  function onKeydown(e: KeyboardEvent) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeNav();
+      return;
+    }
+    // Trap Tab inside the drawer. Untrapped, the first Tab leaves the menu and
+    // lands on the hero buttons underneath it — a keyboard user driving
+    // content they cannot see. The burger is in the cycle so Tab reaches the
+    // control that closes the panel.
+    if (e.key === "Tab") {
+      const items = [...focusables(), navToggle!];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  navToggle.addEventListener("click", () => (isOpen() ? closeNav() : openNav()));
+
+  // Close on link tap. Every link is a real navigation, so don't steal focus
+  // back to the burger on the way out.
   nav.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;
-    if (t.classList.contains("lnk") || t.classList.contains("btn")) {
-      nav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    }
+    if (t.closest(".lnk") || t.closest(".btn")) closeNav(false);
+  });
+
+  // Close when the page behind the scrim is tapped — the gesture people reach
+  // for before hunting for an X.
+  document.addEventListener("click", (e) => {
+    if (!isOpen()) return;
+    const t = e.target as Node;
+    if (nav.contains(t) || navToggle.contains(t)) return;
+    closeNav();
+  });
+
+  // Reset if the viewport grows past the drawer breakpoint while it's open, or
+  // body stays locked with no visible menu to unlock it.
+  window.matchMedia("(min-width: 981px)").addEventListener("change", (e) => {
+    if (e.matches && isOpen()) closeNav(false);
+  });
+
+  // Rotating the phone re-wraps the announcement bar, which moves the header's
+  // bottom edge under an already-open drawer.
+  window.addEventListener("resize", () => {
+    if (isOpen()) syncDrawerTop();
   });
 }
 
