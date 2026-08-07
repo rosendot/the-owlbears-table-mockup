@@ -75,7 +75,12 @@ if (navToggle && nav) {
     document.body.style.left = "";
     document.body.style.right = "";
     document.body.style.overflow = "";
-    window.scrollTo(0, lockedY);
+    // behavior: "instant" is required. `html { scroll-behavior: smooth }`
+    // otherwise turns this restore into an animated scroll from 0 — the
+    // reader watches the whole page fly past on the way back to where they
+    // already were. Smooth is for anchor jumps, not for putting someone back
+    // where they started.
+    window.scrollTo({ top: lockedY, left: 0, behavior: "instant" });
   };
 
   const openNav = () => {
