@@ -1,6 +1,7 @@
 ---
 /** Mega footer — identical on every page. The newsletter form is visual
  *  only; owlbear.ts blocks its submit. */
+import SocialIcon from "./SocialIcon.astro";
 ---
 
 <footer class="site-footer">
@@ -15,9 +16,9 @@
         games, RPGs, trading cards, and a table for everyone.
       </p>
       <div class="foot-social">
-        <a href="#" aria-label="Instagram">Ig</a>
-        <a href="#" aria-label="Discord">Dc</a>
-        <a href="#" aria-label="Facebook">Fb</a>
+        <a href="#" aria-label="Instagram"><SocialIcon name="Instagram" /></a>
+        <a href="#" aria-label="Discord"><SocialIcon name="Discord" /></a>
+        <a href="#" aria-label="Facebook"><SocialIcon name="Facebook" /></a>
       </div>
     </div>
     <div class="foot-col">
